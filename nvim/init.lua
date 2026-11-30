@@ -256,7 +256,9 @@ statusline.setup({
 require("telescope").setup({
 	defaults = {
 		borderchars = { "─", "│", "─", "│", "┌", "┐", "┘", "└" },
+		layout_config = { prompt_position = "top" },
 		mappings = { i = { ["<Esc>"] = require("telescope.actions").close } },
+		sorting_strategy = "ascending",
 	},
 	pickers = {
 		-- all files including hidden ones, but still respecting .gitignore
