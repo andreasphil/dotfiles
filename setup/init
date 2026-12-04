@@ -54,6 +54,9 @@ declare_links() {
   # nvim
   link "${root}/nvim/init.lua"                "${HOME}/.config/nvim/init.lua"
 
+  # pnpm
+  link "${root}/pnpm/config.yaml"             "${HOME}/.config/pnpm/config.yaml"
+
   # superfile
   link "${root}/superfile/config.toml"        "${HOME}/.config/superfile/config.toml"
   link "${root}/superfile/hotkeys.toml"       "${HOME}/.config/superfile/hotkeys.toml"
