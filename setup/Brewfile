@@ -31,6 +31,7 @@ cask "font-jetbrains-mono-nerd-font"
 cask "ghostty"
 cask "handy"
 cask "rectangle"
+cask "rex-app"
 cask "zed"
 
 # machine-specific additions (gitignored)
