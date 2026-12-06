@@ -24,7 +24,7 @@ vim.o.splitright = true
 vim.o.swapfile = false
 vim.o.switchbuf = "useopen,usetab,uselast"
 vim.o.tabstop = 2
-vim.o.winborder = "single"
+vim.o.winborder = "rounded"
 
 vim.opt.shortmess:append("I")
 
@@ -104,9 +104,13 @@ require("tokyonight").setup({
 		hl.TelescopePromptTitle = { fg = c.fg, bg = c.bg }
 		hl.TelescopeSelection = { bg = colors.blend_fg(c.bg_visual, 0.7, c.bg) }
 		hl.TelescopeTitle = { fg = c.fg, bg = c.bg }
-		hl.BlinkCmpDocBorder = { fg = c.fg, bg = c.bg_float }
-		hl.BlinkCmpMenuBorder = { fg = c.fg, bg = c.bg_float }
-		hl.BlinkCmpSignatureHelpBorder = { fg = c.fg, bg = c.bg_float }
+		hl.BlinkCmpDoc = { fg = c.fg, bg = c.bg }
+		hl.BlinkCmpDocBorder = { fg = c.fg, bg = c.bg }
+		hl.BlinkCmpDocSeparator = { fg = c.fg, bg = c.bg }
+		hl.BlinkCmpMenu = { fg = c.fg, bg = c.bg }
+		hl.BlinkCmpMenuBorder = { fg = c.fg, bg = c.bg }
+		hl.BlinkCmpSignatureHelp = { fg = c.fg, bg = c.bg }
+		hl.BlinkCmpSignatureHelpBorder = { fg = c.fg, bg = c.bg }
 		hl.Boolean = { fg = c.blue1 }
 		hl.CurSearch = { fg = c.yellow, bg = colors.blend_bg(c.yellow, 0.15, c.bg) }
 		hl.CursorLineNr = { fg = c.fg, bold = true }
@@ -222,7 +226,7 @@ require("which-key").setup({
 	layout = { width = { min = 0.6 } },
 	show_help = false,
 	win = {
-		border = "single",
+		border = "rounded",
 		col = math.huge,
 		no_overlap = false,
 		row = -1,
@@ -255,7 +259,6 @@ statusline.setup({
 
 require("telescope").setup({
 	defaults = {
-		borderchars = { "─", "│", "─", "│", "┌", "┐", "┘", "└" },
 		layout_config = { prompt_position = "top" },
 		mappings = { i = { ["<Esc>"] = require("telescope.actions").close } },
 		sorting_strategy = "ascending",
