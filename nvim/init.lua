@@ -486,9 +486,32 @@ require("blink.cmp").setup({
 	},
 })
 
+-- command atom repeat ------------------------------------
+
+local last
+
+vim.api.nvim_create_autocmd('CmdAtom', {
+  callback = function(ev)
+    -- anything that isn't an edit (leave those to "."), and not "," itself
+    if not ev.data.changed and ev.data.lhs ~= ',' then
+      last = ev.data
+    end
+  end,
+})
+
+vim.keymap.set('n', ',', function()
+  vim.schedule(function()
+    if last then
+      vim.api.nvim_feedkeys(last.keys or last.lhs, last.keys and 'n' or 'm', false)
+    end
+  end)
+end)
+
 -- keymap -------------------------------------------------
 
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
+
+vim.keymap.set("n", "-", "<Plug>(nvim-dir-up)")
 
 -- move by display line, unless a count is given so relative jumps like 5j still work
 vim.keymap.set({ "n", "x" }, "j", "v:count == 0 ? 'gj' : 'j'", { expr = true, desc = "down (display line)" })
